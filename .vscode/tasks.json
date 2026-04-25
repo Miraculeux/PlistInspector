@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build (Debug)",
+      "type": "shell",
+      "command": "xcodebuild",
+      "args": [
+        "-project", "PlistInspector.xcodeproj",
+        "-scheme", "PlistInspector",
+        "-configuration", "Debug",
+        "-destination", "platform=macOS",
+        "-derivedDataPath", "${workspaceFolder}/build",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGNING_REQUIRED=NO",
+        "CODE_SIGNING_ALLOWED=NO",
+        "build"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [
+        {
+          "owner": "swift",
+          "fileLocation": "absolute",
+          "pattern": {
+            "regexp": "^(.+):(\\d+):(\\d+):\\s+(error|warning|note):\\s+(.+)$",
+            "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+          }
+        }
+      ],
+      "presentation": { "reveal": "silent", "clear": true }
+    },
+    {
+      "label": "Build (Release)",
+      "type": "shell",
+      "command": "xcodebuild",
+      "args": [
+        "-project", "PlistInspector.xcodeproj",
+        "-scheme", "PlistInspector",
+        "-configuration", "Release",
+        "-destination", "platform=macOS",
+        "-derivedDataPath", "${workspaceFolder}/build",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGNING_REQUIRED=NO",
+        "CODE_SIGNING_ALLOWED=NO",
+        "build"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Install to /Applications",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -e; SRC='${workspaceFolder}/build/Build/Products/Release/PlistInspector.app'; DST='/Applications/PlistInspector.app'; rm -rf \"$DST\"; cp -R \"$SRC\" \"$DST\"; codesign --force --deep --sign - \"$DST\"; xattr -dr com.apple.quarantine \"$DST\" 2>/dev/null || true; /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f \"$DST\"; echo \"Installed to $DST\""
+      ],
+      "dependsOn": "Build (Release)",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Run",
+      "type": "shell",
+      "command": "open",
+      "args": [
+        "${workspaceFolder}/build/Build/Products/Debug/PlistInspector.app"
+      ],
+      "dependsOn": "Build (Debug)",
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent" }
+    },
+    {
+      "label": "Run (foreground, logs in terminal)",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/Build/Products/Debug/PlistInspector.app/Contents/MacOS/PlistInspector",
+      "dependsOn": "Build (Debug)",
+      "isBackground": false,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Clean",
+      "type": "shell",
+      "command": "xcodebuild",
+      "args": [
+        "-project", "PlistInspector.xcodeproj",
+        "-scheme", "PlistInspector",
+        "-derivedDataPath", "${workspaceFolder}/build",
+        "clean"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Open in Xcode",
+      "type": "shell",
+      "command": "open",
+      "args": ["${workspaceFolder}/PlistInspector.xcodeproj"],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Build artifacts
+build/
+DerivedData/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# SwiftPM
+.build/
+Package.resolved
+
+# Backups created by the app itself
+*.bak.*

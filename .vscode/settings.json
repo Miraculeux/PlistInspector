@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "build/": true,
+    "**/.DS_Store": true,
+    "**/xcuserdata": true
+  },
+  "search.exclude": {
+    "build/": true
+  },
+  "swift.path": "/usr/bin",
+  "lldb.library": "/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/LLDB"
+}

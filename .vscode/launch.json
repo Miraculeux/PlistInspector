@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run PlistInspector",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/Build/Products/Debug/PlistInspector.app/Contents/MacOS/PlistInspector",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build (Debug)",
+      "stopOnEntry": false,
+      "terminal": "integrated"
+    },
+    {
+      "name": "Attach to PlistInspector",
+      "type": "lldb",
+      "request": "attach",
+      "program": "${workspaceFolder}/build/Build/Products/Debug/PlistInspector.app/Contents/MacOS/PlistInspector"
+    }
+  ]
+}
